@@ -1,7 +1,10 @@
 import React from "react";
 import styled from "@emotion/styled";
-import Logo from "assets/svgs/indeed-logo.svg";
+import svgComponent from "utils/svgComponent";
+import indeedLogoSvg from "assets/svgs/indeed-logo.svg";
 import { theme, mediaQueries } from "../../constants";
+
+const Logo = svgComponent(indeedLogoSvg, "IndeedLogo");
 
 const Wrapper = styled("section")`
   background-color: ${theme.primaryColor};

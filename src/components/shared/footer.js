@@ -1,8 +1,12 @@
 import React from "react";
 import { graphql, useStaticQuery } from "gatsby";
 import styled from "@emotion/styled";
-import { FaGithub, FaLinkedin, FaKeybase } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  KeybaseIcon,
+  XTwitterIcon,
+} from "./icons";
 
 import { theme } from "../../constants";
 
@@ -53,7 +57,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="Rob's Twitter"
         >
-          <FaXTwitter size={30} />
+          <XTwitterIcon size={30} />
         </A>
         <A
           href="https://github.com/RobertBattaglia"
@@ -61,7 +65,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="Rob's Github"
         >
-          <FaGithub size={30} />
+          <GithubIcon size={30} />
         </A>
         <A
           href="https://www.linkedin.com/in/robertbattaglia1/"
@@ -69,7 +73,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="Rob's Linkedin"
         >
-          <FaLinkedin size={30} />
+          <LinkedinIcon size={30} />
         </A>
         <A
           href="https://keybase.io/robertbattaglia/"
@@ -77,7 +81,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="Rob's Keybase"
         >
-          <FaKeybase size={30} />
+          <KeybaseIcon size={30} />
         </A>
       </Icons>
       <P>

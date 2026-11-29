@@ -1,13 +1,16 @@
 import React from "react";
 import { Link } from "gatsby";
-import useSound from "use-sound";
+import useAudio from "utils/useAudio";
 import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
 
-import Logo from "assets/svgs/logo.svg";
+import svgComponent from "utils/svgComponent";
+import logoSvg from "assets/svgs/logo.svg";
 import typing from "assets/sounds/typing.m4a";
 
 import { theme } from "../../constants";
+
+const Logo = svgComponent(logoSvg, "Logo");
 
 const HeaderStyled = styled("header")`
   display: flex;
@@ -75,7 +78,7 @@ export const Button = styled("button")`
 `;
 
 function Header({ page, showingGlasses, setShowingGlasses }) {
-  const [playTyping, { stop }] = useSound(typing);
+  const [playTyping, { stop }] = useAudio(typing);
 
   const enterText = (node) => {
     const messages = [

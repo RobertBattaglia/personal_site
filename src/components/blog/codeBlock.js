@@ -54,12 +54,27 @@ const CodeBlock = ({ lang, content }) => {
   const isLanguage = recognizedLanguages.has(lang);
   const language = isLanguage ? lang : "javascript";
 
+  const theme = base16AteliersulphurpoolLight;
+
   return (
     <SyntaxHighlighter
       language={language}
-      style={base16AteliersulphurpoolLight}
+      style={theme}
       showLineNumbers
+      // Keep the line-number column the width react-syntax-highlighter 15
+      // gave it (v16 narrows it for blocks under 10 lines).
+      lineNumberStyle={{ minWidth: "2.25em" }}
       wrapLongLines
+      // v16 lets the theme's `white-space: pre` override wrapLongLines, so
+      // re-apply pre-wrap on top of the theme's code styles.
+      codeTagProps={{
+        className: `language-${language}`,
+        style: {
+          ...theme['code[class*="language-"]'],
+          ...theme[`code[class*="language-${language}"]`],
+          whiteSpace: "pre-wrap",
+        },
+      }}
     >
       {content}
     </SyntaxHighlighter>

@@ -2,8 +2,12 @@ import React from "react";
 import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
 
-import coin from "assets/svgs/coin.svg";
-import coinRed from "assets/svgs/coinRed.svg";
+import svgComponent from "utils/svgComponent";
+import coinSvg from "assets/svgs/coin.svg";
+import coinRedSvg from "assets/svgs/coinRed.svg";
+
+const coin = svgComponent(coinSvg, "Coin");
+const coinRed = svgComponent(coinRedSvg, "CoinRed");
 
 const spin3dAndGoUp = keyframes`
   0% {
