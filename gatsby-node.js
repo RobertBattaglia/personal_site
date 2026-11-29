@@ -107,3 +107,16 @@ exports.onPostBuild = async ({ graphql, store, reporter }) => {
     `${xmlHeader}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${escapeXml(`${siteUrl}/sitemap-0.xml`)}</loc></sitemap></sitemapindex>`
   );
 };
+
+// Workaround for a gatsby-source-contentful (>= 8.9) bug with downloadLocal:
+// on cached builds the plugin no longer touches the image File nodes it
+// downloaded, which belong to gatsby-source-filesystem, so Gatsby deletes
+// them as stale and every asset's `localFile` resolves to null. Touch them
+// here so cached builds and `gatsby develop` restarts keep the images.
+exports.sourceNodes = ({ actions, getNodesByType, getNode }) => {
+  for (const asset of getNodesByType("ContentfulAsset")) {
+    const fileId = asset.fields && asset.fields.localFile;
+    const file = fileId && getNode(fileId);
+    if (file) actions.touchNode(file);
+  }
+};
