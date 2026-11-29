@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { StaticImage } from "gatsby-plugin-image";
 import styled from "@emotion/styled";
-import { css } from "@emotion/css";
-import { keyframes } from "@emotion/react";
+import { ClassNames, keyframes } from "@emotion/react";
 import { mediaQueries } from "../../constants";
 
 const moveInLeft = keyframes`
@@ -76,14 +75,6 @@ function Intro({ showingGlasses }) {
     transform: rotate(-725deg);
   }
 `;
-  const glassesCss = css`
-    position: absolute !important;
-    top: ${imageBounding.top - 29}px;
-    right: ${imageBounding.right - 140}px;
-    transform: rotate(-5deg);
-    animation-name: ${glassesAnimation};
-    animation-duration: 2000ms;
-  `;
 
   const updateImageBounding = () => {
     const position =
@@ -115,15 +106,26 @@ function Intro({ showingGlasses }) {
         }}
       />
       {showingGlasses ? (
-        <StaticImage
-          src="../../assets/images/thug-life-glasses.png"
-          alt="thug life sunglasses"
-          loading="lazy"
-          layout="fixed"
-          width={50}
-          placeholder="blurred"
-          className={glassesCss}
-        />
+        <ClassNames>
+          {({ css }) => (
+            <StaticImage
+              src="../../assets/images/thug-life-glasses.png"
+              alt="thug life sunglasses"
+              loading="lazy"
+              layout="fixed"
+              width={50}
+              placeholder="blurred"
+              className={css`
+                position: absolute !important;
+                top: ${imageBounding.top - 29}px;
+                right: ${imageBounding.right - 140}px;
+                transform: rotate(-5deg);
+                animation-name: ${glassesAnimation};
+                animation-duration: 2000ms;
+              `}
+            />
+          )}
+        </ClassNames>
       ) : null}
     </Wrapper>
   );

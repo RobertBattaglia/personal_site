@@ -1,10 +1,13 @@
 import React from "react";
-import useSound from "use-sound";
-import svg from "assets/svgs/thumb.svg";
+import useAudio from "utils/useAudio";
+import svgComponent from "utils/svgComponent";
+import thumbSvg from "assets/svgs/thumb.svg";
 import soundIncrement from "assets/sounds/increment.wav";
 import soundIncrementFinal from "assets/sounds/incrementFinal.wav";
 import styled from "@emotion/styled";
 import { mediaQueries } from "../../../constants";
+
+const svg = svgComponent(thumbSvg, "Thumb");
 
 const SVG = styled(svg)`
   width: 100px;
@@ -19,8 +22,8 @@ const SVG = styled(svg)`
 `;
 
 const Thumb = ({ myLikes, fill, dispatch }) => {
-  const [playIncrement] = useSound(soundIncrement);
-  const [playIncrementFinal] = useSound(soundIncrementFinal);
+  const [playIncrement] = useAudio(soundIncrement);
+  const [playIncrementFinal] = useAudio(soundIncrementFinal);
 
   const handleClick = () => {
     if (myLikes < 8) {
