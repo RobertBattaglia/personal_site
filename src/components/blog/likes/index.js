@@ -81,8 +81,18 @@ const Likes = () => {
       },
       body: JSON.stringify({ slug: state.slug }),
     })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`getLikes failed with status ${response.status}`);
+        }
+        return response.json();
+      })
       .then((totalLikes) => {
+        // Never put a non-number (e.g. an error body) into state: rendering
+        // it in <Counter> would crash React and blank the whole page.
+        if (typeof totalLikes !== "number") {
+          throw new Error(`getLikes returned ${JSON.stringify(totalLikes)}`);
+        }
         dispatch({ type: "setTotalLikes", payload: totalLikes });
         dispatch({ type: "initialize" });
       })

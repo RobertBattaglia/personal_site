@@ -7,7 +7,9 @@ const dynamoDB = new AWS.DynamoDB({
   secretAccessKey: process.env.NETLIFY_AWS_SECRET_ACCESS_KEY,
 });
 
-exports.handler = (event, _, cb) => {
+// Async handler: AWS Lambda on Node.js 24+ no longer supports callback-style
+// handlers (Runtime.CallbackHandlerDeprecated).
+exports.handler = async (event) => {
   const { slug, likes } = JSON.parse(event.body);
 
   const params = {
@@ -26,21 +28,21 @@ exports.handler = (event, _, cb) => {
     ReturnValues: "UPDATED_NEW",
   };
 
-  dynamoDB.updateItem(params, (err, data) => {
-    if (err) {
-      console.error(err);
-      cb(err);
-    } else {
-      const { likes } = AWS.DynamoDB.Converter.unmarshall(data.Item);
-      const response = {
-        statusCode: 200,
-        body: JSON.stringify(likes),
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Credentials": true,
-        },
-      };
-      cb(null, response);
-    }
-  });
+  let data;
+  try {
+    data = await dynamoDB.updateItem(params).promise();
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+
+  const { likes: updatedLikes } = AWS.DynamoDB.Converter.unmarshall(data.Item);
+  return {
+    statusCode: 200,
+    body: JSON.stringify(updatedLikes),
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Credentials": true,
+    },
+  };
 };
