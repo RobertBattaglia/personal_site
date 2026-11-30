@@ -29,7 +29,13 @@ const CodeBlock = ({ lang, content }) => {
   }
 
   if (lang === "youtube") {
-    return <YoutubeContainer dangerouslySetInnerHTML={{ __html: content }} />;
+    // The site's Referrer-Policy (same-origin) strips the referrer YouTube
+    // now requires, which makes the player show "Error 153".
+    const html = content.replace(
+      /<iframe(?![^>]*referrerpolicy)/gi,
+      '<iframe referrerpolicy="strict-origin-when-cross-origin"'
+    );
+    return <YoutubeContainer dangerouslySetInnerHTML={{ __html: html }} />;
   }
 
   if (lang === "dangerouslysetinnerhtml" || lang === "youtube") {
